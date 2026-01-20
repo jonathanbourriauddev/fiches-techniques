@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier Culinaire - Jonathan Bourriaud</title>
+    <link rel="icon" href="https://fav.farm/👨‍🍳">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="welcome-screen" class="welcome-overlay">
+        <div class="welcome-card">
+            <div class="welcome-logo">👨‍🍳</div>
+            <h1>Gestion Culinaire</h1>
+            <div class="welcome-author">Jonathan Bourriaud</div>
+            <button onclick="enterApp()" class="btn-enter">Accéder à l'Atelier</button>
+        </div>
+    </div>
+
+    <div class="site-container">
+        <header class="no-print">
+            <h1>Ma Cuisine</h1>
+            <div class="header-actions">
+                <input type="file" id="import-json" style="display:none" onchange="importFullBackup(event)">
+                <button onclick="document.getElementById('import-json').click()" class="btn-backup-load">📥 Charger</button>
+                <button onclick="exportFullBackup()" class="btn-backup-save">💾 Sauvegarde Totale</button>
+                <button onclick="exportToCSV()" class="btn-excel">📊 Excel</button>
+            </div>
+        </header>
+
+        <div class="layout">
+            <aside class="sidebar no-print">
+                <section class="panel">
+                    <div class="panel-header">
+                        <h2>📋 Recettes</h2>
+                        <button onclick="createNewRecipe()" class="btn-small">+</button>
+                    </div>
+                    <div class="scroll-sidebar">
+                        <ul id="recipe-list" class="list-items"></ul>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <h2>🥬 Catalogue</h2>
+                    <div class="form-group">
+                        <input type="text" id="cat-nom" placeholder="Nom de l'article">
+                        <div class="inline-form">
+                            <input type="number" id="cat-prix" placeholder="Prix">
+                            <select id="cat-unite">
+                                <option value="kg">kg</option>
+                                <option value="L">L</option>
+                                <option value="pièce">pce</option>
+                            </select>
+                        </div>
+                        <button onclick="addToCatalog()" class="btn-add-full">Ajouter au catalogue</button>
+                    </div>
+                    <input type="text" id="cat-search" class="search-bar" placeholder="🔍 Rechercher...">
+                    <div class="scroll-sidebar">
+                        <table><tbody id="catalog-body"></tbody></table>
+                    </div>
+                </section>
+            </aside>
+
+            <main class="main">
+                <input type="text" id="recipe-name" placeholder="NOM DE LA FICHE TECHNIQUE" class="input-title">
+                
+                <div class="recipe-bar no-print">
+                    <div class="portion-input">
+                        <label>Portions : </label>
+                        <input type="number" id="recipe-portions" value="10" min="1" oninput="renderTable()">
+                    </div>
+                    <div class="actions">
+                        <button onclick="saveCurrentRecipe()" class="btn-save">💾 Enregistrer Fiche</button>
+                        <button onclick="window.print()" class="btn-pdf">📄 Imprimer PDF</button>
+                    </div>
+                </div>
+
+                <div class="ing-form no-print">
+                    <input type="text" id="ing-search-input" list="ing-datalist" placeholder="Chercher un ingrédient...">
+                    <datalist id="ing-datalist"></datalist>
+                    
+                    <input type="number" id="ing-qty" placeholder="Qté" style="width: 80px;">
+                    <select id="ing-unit">
+                        <option value="g">g</option><option value="kg">kg</option>
+                        <option value="ml">ml</option><option value="cl">cl</option><option value="L">L</option>
+                        <option value="pièce">pce</option>
+                    </select>
+                    <button onclick="addIngredientToRecipe()" class="btn-add">Ajouter</button>
+                </div>
+
+                <table class="main-table">
+                    <thead>
+                        <tr>
+                            <th>Ingrédient</th>
+                            <th>Quantité</th>
+                            <th>Prix U.</th>
+                            <th>Total</th>
+                            <th class="no-print"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="recipe-ing-body"></tbody>
+                </table>
+
+                <div class="totals">
+                    <div class="box">Total Recette : <span id="total-price">0.00 €</span></div>
+                    <div class="box highlight">Coût / Portion : <span id="portion-price">0.00 €</span></div>
+                </div>
+            </main>
+        </div>
+
+        <footer class="main-footer no-print">
+            Gestion Culinaire &copy; 2026 - Créé par <strong>Jonathan Bourriaud</strong>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
